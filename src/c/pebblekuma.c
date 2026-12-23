@@ -1,5 +1,6 @@
 #include <pebble.h>
 #include "config.h"
+#include "appearance.h"
 #include "data.h"
 #include "glance.h"
 #include "i18n.h"
@@ -67,6 +68,7 @@ static void init(void) {
   // bridge faults inside firmware on the first touch and kills the app. Buttons
   // only until a later firmware fixes it.
   config_load();
+  appearance_init(PERSIST_BACKGROUND, on_data_changed);
   data_set_stall_callback(on_data_changed);
   data_set_load_state(LOAD_LOADING);
   config_set_change_callback(on_data_changed);

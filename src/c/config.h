@@ -4,6 +4,7 @@
 // Persist storage keys.
 #define PERSIST_SORT_BY      2
 #define PERSIST_LANG         3
+#define PERSIST_BACKGROUND   4
 
 // Fixed brand accent color (#5cdd8b) — no longer user-configurable.
 #define DEFAULT_ACCENT_COLOR 0x5cdd8b

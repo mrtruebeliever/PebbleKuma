@@ -4,6 +4,14 @@ All notable changes to PebbleKuma are documented here. The format is based on
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project
 adheres to [Semantic Versioning](https://semver.org/).
 
+## [1.4.0] - 2026-12-23
+
+### Added
+- **Dark background** (phone settings): light, dark, or following the
+  watch's own Dark Mode (Settings > Themes), also when a schedule switches it. Following needs
+  PebbleOS 4.47; on an older watch the background then stays light. Default: light, as before.
+  The monitor card keeps the colour of its status.
+
 ## [1.3.1] - 2026-12-23
 
 ### Changed

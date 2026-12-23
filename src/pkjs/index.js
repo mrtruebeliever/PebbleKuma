@@ -44,12 +44,13 @@ function sendLoad(state) {
   Pebble.sendAppMessage(msg);
 }
 
-function sendPageList(state, cb, sortBy) {
+function sendPageList(state, cb, sortBy, background) {
   var msg = {};
   msg[keys.PAGE_NAMES] = state.pages.join('\n');  // watch derives the count from this
   msg[keys.ACTIVE_PAGE] = state.activeIndex;
   msg[keys.LANGUAGE] = getLangIdx();
   if (sortBy !== undefined) { msg[keys.SORT_BY] = sortBy; }  // only from Clay
+  if (background !== undefined) { msg[keys.BACKGROUND] = background; }  // likewise
   Pebble.sendAppMessage(msg, cb, function () { console.log('pagelist send failed'); });
 }
 
@@ -193,6 +194,7 @@ Pebble.addEventListener('webviewclosed', function (e) {
   var def = (s[keys.DEFAULT_PAGE] || '').toString().trim();
   var sortBy = parseInt(s[keys.SORT_BY], 10) || 0;
   var langIdx = parseInt(s[keys.LANGUAGE], 10) || 0;
+  var background = parseInt(s[keys.BACKGROUND], 10) || 0;   // 0=light, 1=dark, 2=as the watch
 
   var pages = pagesRaw.split(',').map(function (x) { return x.trim(); })
     .filter(function (x) { return x.length; }).slice(0, MAX_PAGES);
@@ -206,5 +208,5 @@ Pebble.addEventListener('webviewclosed', function (e) {
   localStorage.setItem('LANG', String(langIdx));
 
   var state = getState();
-  sendPageList(state, function () { loadPage(state, state.activeIndex); }, sortBy);
+  sendPageList(state, function () { loadPage(state, state.activeIndex); }, sortBy, background);
 });

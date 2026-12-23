@@ -3,6 +3,7 @@
 #include "monitor_detail.h"
 #include "data.h"
 #include "config.h"
+#include "appearance.h"
 #include "i18n.h"
 
 // Branded header bar (replaces the plain system StatusBarLayer): accent fill,
@@ -85,6 +86,7 @@ static void header_update(Layer *layer, GContext *ctx) {
 }
 
 static void header_tick(struct tm *tick_time, TimeUnits units_changed) {
+  appearance_tick();
   if (s_header) { layer_mark_dirty(s_header); }
 }
 
@@ -174,18 +176,18 @@ static int16_t get_cell_height(MenuLayer *ml, MenuIndex *ci, void *ctx) {
 }
 
 // Text colours on a row. The colour highlight is the light accent, so text
-// stays black on it; black-and-white highlights in black, so text inverts.
+// stays black on it; black-and-white highlights in the text colour, so text inverts.
 static GColor row_fg(bool hl) {
-  return PBL_IF_COLOR_ELSE(GColorBlack, hl ? GColorWhite : GColorBlack);
+  return hl ? PBL_IF_COLOR_ELSE(GColorBlack, color_bg()) : color_fg();
 }
 
 static GColor row_sub(bool hl) {
-  return PBL_IF_COLOR_ELSE(hl ? GColorBlack : GColorDarkGray, row_fg(hl));
+  return hl ? row_fg(true) : color_dim();
 }
 
-// The selected row: the accent, or black where the accent would only dither.
+// The selected row: the accent, or the text colour where it would only dither.
 static GColor highlight_bg(void) {
-  return PBL_IF_COLOR_ELSE(config_accent(), GColorBlack);
+  return PBL_IF_COLOR_ELSE(config_accent(), color_fg());
 }
 
 // The row's usable area. On a round screen it is inset to the circle's width at
@@ -374,6 +376,14 @@ void monitor_list_handle_touch(const TouchEvent *event) {
 
 // --- Window ------------------------------------------------------------------
 
+// The colours of the background setting; again whenever it may have changed.
+static void apply_colors(void) {
+  if (s_window) window_set_background_color(s_window, color_bg());
+  if (!s_menu) return;
+  menu_layer_set_normal_colors(s_menu, color_bg(), color_fg());
+  menu_layer_set_highlight_colors(s_menu, highlight_bg(), row_fg(true));
+}
+
 static void window_load(Window *window) {
   pick_name_size();
   Layer *root = window_get_root_layer(window);
@@ -394,8 +404,7 @@ static void window_load(Window *window) {
     .select_click = select_click,
     .select_long_click = select_long_click,
   });
-  menu_layer_set_normal_colors(s_menu, GColorWhite, GColorBlack);
-  menu_layer_set_highlight_colors(s_menu, highlight_bg(), row_fg(true));
+  apply_colors();
   menu_layer_set_click_config_onto_window(s_menu, window);
   layer_add_child(root, menu_layer_get_layer(s_menu));
 
@@ -413,13 +422,13 @@ static void window_unload(Window *window) {
   s_header_icon = NULL;
 }
 
-static void window_appear(Window *window)    { touch_nav_set_settled_handler(touch_settled); }
+static void window_appear(Window *window)    { apply_colors(); touch_nav_set_settled_handler(touch_settled); }
 static void window_disappear(Window *window) { touch_nav_reset(); }
 
 Window *monitor_list_window(void) {
   if (!s_window) {
     s_window = window_create();
-    window_set_background_color(s_window, GColorWhite);
+    window_set_background_color(s_window, color_bg());
     window_set_window_handlers(s_window, (WindowHandlers){
       .load = window_load,
       .unload = window_unload,
@@ -432,7 +441,7 @@ Window *monitor_list_window(void) {
 
 void monitor_list_reload(void) {
   if (s_menu) {
-    menu_layer_set_highlight_colors(s_menu, highlight_bg(), row_fg(true));
+    apply_colors();
     menu_layer_reload_data(s_menu);
   }
 }

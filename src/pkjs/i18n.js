@@ -6,6 +6,8 @@ var LANG_AUTO = 255;
 
 var L = {
   nl: {
+    bg_label: 'Achtergrond', bg_light: 'Licht', bg_dark: 'Donker', bg_watch: 'Volg het horloge',
+    bg_desc: 'Volg het horloge: licht of donker zoals de Dark Mode van het horloge zelf (Settings > Themes op het horloge). Kan vanaf PebbleOS 4.47; op een ouder horloge blijft de achtergrond licht.',
     base_url: 'Basis-URL',
     status_pages: "Status-pagina's (komma-gescheiden slugs)",
     default_page: 'Standaardpagina (slug)',
@@ -18,6 +20,8 @@ var L = {
     save: 'Opslaan'
   },
   en: {
+    bg_label: 'Background', bg_light: 'Light', bg_dark: 'Dark', bg_watch: 'Follow the watch',
+    bg_desc: 'Follow the watch: light or dark as its own Dark Mode (Settings > Themes on the watch). Needs PebbleOS 4.47; on an older watch the background stays light.',
     base_url: 'Base URL',
     status_pages: 'Status pages (comma-separated slugs)',
     default_page: 'Default page (slug)',
@@ -30,6 +34,8 @@ var L = {
     save: 'Save'
   },
   de: {
+    bg_label: 'Hintergrund', bg_light: 'Hell', bg_dark: 'Dunkel', bg_watch: 'Wie die Uhr',
+    bg_desc: 'Wie die Uhr: hell oder dunkel nach ihrem eigenen Dark Mode (Settings > Themes auf der Uhr). Braucht PebbleOS 4.47; auf einer älteren Uhr bleibt der Hintergrund hell.',
     base_url: 'Basis-URL',
     status_pages: 'Statusseiten (kommagetrennte Slugs)',
     default_page: 'Standardseite (Slug)',
@@ -42,6 +48,8 @@ var L = {
     save: 'Speichern'
   },
   fr: {
+    bg_label: 'Arrière-plan', bg_light: 'Clair', bg_dark: 'Sombre', bg_watch: 'Suivre la montre',
+    bg_desc: 'Suivre la montre : clair ou sombre selon son propre Dark Mode (Settings > Themes sur la montre). Demande PebbleOS 4.47 ; sur une montre plus ancienne, le fond reste clair.',
     base_url: 'URL de base',
     status_pages: 'Pages de statut (slugs séparés par des virgules)',
     default_page: 'Page par défaut (slug)',
@@ -54,6 +62,8 @@ var L = {
     save: 'Enregistrer'
   },
   es: {
+    bg_label: 'Fondo', bg_light: 'Claro', bg_dark: 'Oscuro', bg_watch: 'Seguir el reloj',
+    bg_desc: 'Seguir el reloj: claro u oscuro según su propio Dark Mode (Settings > Themes en el reloj). Requiere PebbleOS 4.47; en un reloj más antiguo, el fondo queda claro.',
     base_url: 'URL base',
     status_pages: 'Páginas de estado (slugs separados por comas)',
     default_page: 'Página por defecto (slug)',
@@ -91,6 +101,13 @@ function buildConfig(langIdx) {
           { label: 'Deutsch', value: '3' },
           { label: 'Español', value: '4' }
         ] },
+      { type: 'select', messageKey: 'BACKGROUND', label: s.bg_label,
+        defaultValue: '0',
+        options: [
+          { label: s.bg_light, value: '0' },
+          { label: s.bg_dark, value: '1' },
+          { label: s.bg_watch, value: '2' }
+        ], description: s.bg_desc },
       { type: 'select', messageKey: 'SORT_BY', label: s.sort_by, defaultValue: '0',
         options: [
           { label: s.sort_page, value: '0' },

@@ -32,6 +32,8 @@ for the Pebble Round 2 (`gabbro`) and the black-and-white Pebble 2 Duo (`flint`)
 - **Backlight follows the status** (Pebble Time 2) — red while a monitor on the
   active page is down, amber while one is pending, the watch's own colour
   otherwise.
+- **Background** — light, dark, or following the watch's own Dark Mode (PebbleOS 4.47 and later;
+  `darkmode.c` tells how).
 - **Text size** — monitor names follow the watch's text size (Settings →
   Display → Text size), and the rows grow to match.
 - **Animated** — the uptime % counts up and the heartbeat bars sweep in

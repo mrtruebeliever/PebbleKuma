@@ -36,6 +36,7 @@ FEATURES
   without opening the app.
 • On the Pebble Time 2 the colour backlight turns red while something is down
   and amber while something is pending.
+• Light or dark background, or follow the Dark Mode of the watch (PebbleOS 4.47+).
 • Monitor names follow your watch's text size.
 • Also built for the Pebble Round 2 and the black-and-white Pebble 2 Duo.
 • Animated where it helps: the uptime percentage counts up and the heartbeat

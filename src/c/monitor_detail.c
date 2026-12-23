@@ -3,6 +3,7 @@
 #include "touch_nav.h"
 #include "data.h"
 #include "config.h"
+#include "appearance.h"
 #include "i18n.h"
 
 // Card layers (cards-example pattern): a short fixed status band holding the
@@ -78,7 +79,8 @@ static GBitmap *s_hr;   // HR pulse icon shown before the heartbeat bars
 
 // Picks a legible text color for content drawn on top of `bg`.
 static GColor text_on(GColor bg) {
-  if (gcolor_equal(bg, GColorRed) || gcolor_equal(bg, GColorVividCerulean)) {
+  if (gcolor_equal(bg, GColorRed) || gcolor_equal(bg, GColorVividCerulean) ||
+      gcolor_equal(bg, GColorBlack)) {
     return GColorWhite;
   }
   return GColorBlack;
@@ -172,11 +174,11 @@ static GDrawCommandImage *icon_for(uint8_t status) {
 // --- Fixed status band -------------------------------------------------------
 
 // Current card's pastel background (neutral when there's no monitor). On
-// black-and-white the pastels would all dither, so the card stays white and the
+// black-and-white the pastels would all dither, so the card is plain and the
 // status is carried by the icon and the label.
 static GColor card_bg(void) {
 #if defined(PBL_BW)
-  return GColorWhite;
+  return color_bg();
 #else
   Monitor *m = data_monitor_at(s_pos);
   return m ? status_bg_color(m->status) : GColorLightGray;
@@ -326,10 +328,10 @@ static void content_update(Layer *layer, GContext *ctx) {
 
   // Last message (only when the monitor reports one).
   if (m->msg[0]) {
-    // Black, not status_color(): the card ground is that same status's pastel,
+    // The card's ink, not status_color(): the card ground is that same status's pastel,
     // so red-on-melon measured 1.3:1 and cobalt-on-celeste worse -- and this
     // line is the reason a monitor is down, the most important string here.
-    graphics_context_set_text_color(ctx, GColorBlack);
+    graphics_context_set_text_color(ctx, ink);
     // On a round screen the circle closes in by this row: keep off the edge.
     const int16_t mx = MARGIN + PBL_IF_ROUND_ELSE(8, 0);
     graphics_draw_text(ctx, m->msg, f18, GRect(mx, MSG_Y, w - 2 * mx, MSG_H),

@@ -1,4 +1,5 @@
 #include "config.h"
+#include "appearance.h"
 #include "data.h"
 #include "i18n.h"
 
@@ -124,6 +125,7 @@ void config_inbox_received(DictionaryIterator *iter, void *context) {
     s_lang = resolve_lang(picked);
     persist_write_int(PERSIST_LANG, picked);   // keep AUTO as AUTO
   }
+  if ((t = dict_find(iter, MESSAGE_KEY_BACKGROUND))) { appearance_set(tuple_int(t)); }
   if ((t = dict_find(iter, MESSAGE_KEY_SORT_BY))) {
     data_set_sort_by(tuple_int(t));
     persist_write_int(PERSIST_SORT_BY, data_sort_by());

@@ -1,7 +1,7 @@
 {
   "name": "pebblekuma",
   "author": "mrtruebeliever",
-  "version": "1.3.1",
+  "version": "1.4.0",
   "license": "MIT",
   "keywords": [
     "pebble-app"
@@ -49,7 +49,8 @@
       "MON_MSG",
       "MON_HB",
       "REQUEST_PAGE",
-      "REFRESH"
+      "REFRESH",
+      "BACKGROUND"
     ],
     "resources": {
       "media": [
