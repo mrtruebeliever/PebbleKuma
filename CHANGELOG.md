@@ -4,6 +4,13 @@ All notable changes to PebbleKuma are documented here. The format is based on
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project
 adheres to [Semantic Versioning](https://semver.org/).
 
+## [1.3.1] - 2026-12-23
+
+### Changed
+- **Permissions with a reason.** The Pebble app on the phone now says why
+  PebbleKuma needs the internet (to read your own Uptime Kuma server) and why it
+  may ask for your home network (only when the server is on it).
+
 ## [1.3.0] - 2026-10-11
 
 ### Added
