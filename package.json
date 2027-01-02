@@ -20,6 +20,10 @@
     "capabilities": [
       "configurable"
     ],
+    "images": {
+      "screenshot": "https://raw.githubusercontent.com/mrtruebeliever/PebbleKuma/main/store/screenshots/emery_01-list.png",
+      "list": "https://raw.githubusercontent.com/mrtruebeliever/PebbleKuma/main/store/icon-144.png"
+    },
     "targetPlatforms": [
       "emery",
       "gabbro",
